@@ -50,6 +50,8 @@ https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-t
 
 ## 関連
 
+- 最低限のvim設定について、分かりやすくまとめたものが[こちら](https://github.com/serna37/dotfiles-mini/blob/main/wright-pack.vim)。[unkernel.dev](https://unkernel.dev)用に作った
+  - なお最近はなるべく初期のまま使うマインドのため、最小限構成を[dotfiles-mini](https://github.com/serna37/dotfiles-mini)に作った。bashの設定は記憶してるほど。
 - Codespacesインストールについて[こちら](https://github.com/serna37/template)のリポジトリが参考になります
   - vimやzshのセットアップを`devcontainer.json`で行っています
 - TUIコマンドは主に[Terminal Trove](https://terminaltrove.com/)から選んでいます
