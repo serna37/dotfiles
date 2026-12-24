@@ -1,5 +1,8 @@
 # dotfiles
 
+> [!WARNING]
+> 結構古い。ローカルで作業しなくなって思想が変わった
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces?repository_id=661965495)
 
 <a href="https://github.com/serna37/dotfiles/blob/master/install.sh">
@@ -50,6 +53,7 @@ https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-t
 
 ## 関連
 
+- Macの環境設定は[serna37/mac](https://github.com/serna37/mac)にまとめた
 - 最低限のvim設定について、分かりやすくまとめたものが[こちら](https://github.com/serna37/dotfiles-mini/blob/main/wright-pack.vim)。[unkernel.dev](https://unkernel.dev)用に作った
   - なお最近はなるべく初期のまま使うマインドのため、最小限構成を[dotfiles-mini](https://github.com/serna37/dotfiles-mini)に作った。bashの設定は記憶してるほど。
 - Codespacesインストールについて[こちら](https://github.com/serna37/template)のリポジトリが参考になります
