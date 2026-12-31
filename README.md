@@ -1,127 +1,85 @@
-GitHub CLIでcodespace接続手順
+# dotfiles
 
-- `gh`コマンド認証と権限追加
+以下の設定を管理し、環境ごとに組み合わせて使う
+
+- OS
+  - debian
+  - mac
+- shell
+  - bash
+  - zsh
+- vim
+  - full
+  - light
+
+## install
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/serna37/dotfiles/main/install.sh)"
+```
+
+リポジトリルートの[install.sh](./install.sh)が以下を自動分岐する
+
+- Codespace: `debian` `bash` `full`
+- Macbook: `mac` `zsh` `light`
+- Debian系: `debian` `bash` `light`
+
+`full`で利用する`codeium`認証はvimコマンド`Codeium Auth`で認証し、[ここ](https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-token&state=a&scope=openid%20profile%20email&redirect_parameters_type=query)へアクセスしトークンを取得。
+
+## Codespace
+
+[ここ](https://github.com/settings/codespaces)から`Automatically install dotfiles`で設定することで、リポジトリルートの[install.sh](./install.sh)が自動で適用される
+
+[Web版VSCode](https://vscode.dev)でなく、GitHub CLIでアクセスする場合は以下
 ```sh
 gh auth login
 gh auth refresh -h github.com -s codespace
-```
-
-- 一覧確認・作成
-```sh
 gh codespace list
-gh codespace create -r OWNER/REPO -b main
+# gh codespace create -r OWNER/REPO -b main
+gh cs ssh
+# gh codespace ports forward 8000:8000 -c <codespace名>
 ```
 
-- ssh接続
-```sh
-gh codespace ssh
-# 特定指定する場合
-gh codespace ssh -c <codespace名>
+## Macbook
+
+- `Chrome`はPC初期化時点で手動で入れる必要がある
+- `xcode`と`brew`は[setup.sh](./OS/mac/setup.sh)から導入・手順サポート
+
+## GCE
+
+自動CPUバーストありのVMを、[GCE](https://console.cloud.google.com/compute/instances)のAlwaysFreeにより毎月全額割引で利用可能。スペックは以下固定
+- リージョン: `us-central1` (アイオワ)
+- マシンタイプ: `e2-micro`
+- ブートディスク: 標準永続ディスク（10GB〜30GB）
+- ネットワークサービスティア: スタンダード
+
+GCE向けの[startup_script](./gce_startup_script.sh)で、swapファイル作成とdotfiles導入を記述してる
+
+
+## unkernel.dev
+
+- ブラウザ版[unkernel.dev](https://unkernel.dev)でDebian向けの動作を確認できる
+- [このjs](./unkernel_initコマンドコピーボタン.js)を[tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja)に登録することで、[unkernel.dev](https://unkernel.dev)画面上でコピペできる
+
+## vim設定のコピペ版
+
+- vim基本
+```vim
+se nocp ff=unix fenc=utf8 noswf nobk noudf hid ar cb+=unnamed nu rnu scl=yes stal=2 ls=2 sc ru cul cuc so=5 list lcs=tab:»-,trail:-,eol:↲,extends:»,precedes:«,nbsp:% notitle spr bo=all ai sta sw=4 ts=4 et ve=all ww=b,s,h,l,<,>,[,],~ bs=indent,eol,start sm mat=3 cpt=.,w,b,u,U,k,kspell,s,i,d,t cot=menuone,noinsert,preview wmnu wc=<Tab> wim=full wop=pum is hls ic scs shm-=S|sy on|filet plugin on|exe 'au QuickFixCmdPost *grep* cw'
 ```
 
-- ポートフォワード
-```sh
-gh codespace ports forward 8000:8000 -c <codespace名>
+- vim基本+外観
+```vim
+se nocp ff=unix fenc=utf8 noswf nobk noudf hid ar cb+=unnamed nu rnu scl=yes stal=2 ls=2 sc ru cul cuc so=5 list lcs=tab:»-,trail:-,eol:↲,extends:»,precedes:«,nbsp:% notitle spr bo=all ai sta sw=4 ts=4 et ve=all ww=b,s,h,l,<,>,[,],~ bs=indent,eol,start sm mat=3 cpt=.,w,b,u,U,k,kspell,s,i,d,t cot=menuone,noinsert,preview wmnu wc=<Tab> wim=full wop=pum is hls ic scs shm-=S|sy on|filet plugin on|exe 'au QuickFixCmdPost *grep* cw'|exe 'au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153|hi StatusLine cterm=NONE ctermfg=252 ctermbg=236|hi StatusLineNC cterm=NONE ctermfg=244 ctermbg=234|hi User1 cterm=bold ctermfg=235 ctermbg=39|hi User2 cterm=bold ctermfg=235 ctermbg=114|hi User3 cterm=bold ctermfg=235 ctermbg=204|hi User4 cterm=bold ctermfg=235 ctermbg=180|hi User5 cterm=bold ctermfg=235 ctermbg=170|hi StatusGit cterm=bold ctermfg=114 ctermbg=236|hi TabLine cterm=NONE ctermfg=250 ctermbg=236|hi TabLineSel cterm=bold ctermfg=235 ctermbg=114|hi TabLineFill cterm=NONE ctermfg=236 ctermbg=234'|let LF={'dos':'CRLF','unix':'LF','mac':'CR'}|let MODE={'i':'1* INSERT','n':'2* NORMAL','R':'3* REPLACE','c':'4* COMMAND','t':'4* TERMINAL','v':'5* VISUAL','V':'5* VISUAL',"\<C-v>":'5* VISUAL'}|let &stl='%{%"%".get(g:MODE,mode(),"5* SP")%} %* %#StatusGit#%{system("git rev-parse --abbrev-ref HEAD 2>/dev/null")[:-2]}%{empty(system("git status --porcelain 2>/dev/null"))?"":"*"}%* %<%F%m%r%h%w%=%2* %p%% %l/%L %02v | %{&filetype} %{empty(&fenc)?&enc:&fenc} %{get(g:LF,&ff)} %*'|let TabColor={b->b.bufnr==bufnr('%')?(b.changed?'%#User1#':'%#TabLineSel#'):'%#TabLine#'}|let TabName={b->empty(b.name)?'[No Name]':fnamemodify(b.name,':t')}|let TabMark={b->b.changed?'*':''}|let TabItem={_,b->g:TabColor(b).'%'.b.bufnr.'T '.g:TabName(b).g:TabMark(b).' '}|let &tal="%!join(map(getbufinfo({'buflisted':1}),g:TabItem),'').'%#TabLineFill#'"|colo habamax
 ```
 
----
-
-# dotfiles
-
-> [!WARNING]
-> 結構古い。ローカルで作業しなくなって思想が変わった
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces?repository_id=661965495)
-
-<a href="https://github.com/serna37/dotfiles/blob/master/install.sh">
-    <img src="http://img.shields.io/badge/homebrew-4.2.21-FBB040.svg?logo=homebrew&logoColor=FBB040&labelColor=fafffe&style=for-the-badge">
-</a>
-<br />
-<a href="https://github.com/serna37/dotfiles/blob/master/.zshrc">
-    <img src="http://img.shields.io/badge/zsh-5.9_x86_64-0000cd.svg?logo=zsh&logoColor=0000cd&labelColor=a3a3a3&style=popout-square">
-</a>
-<a href="https://github.com/serna37/dotfiles/blob/master/.vimrc">
-    <img src="http://img.shields.io/badge/vim-9.0-019733.svg?logo=vim&logoColor=019733&labelColor=dedede&style=popout-square">
-</a>
-
-- lazyinstall式を採用しており、初期投入以外のコマンドは必要な時にinstallされます
-- .zshrc中で設定ファイルが作成されます
-- Codespacesのdotfiles自動適用に対応しています
-
-## Installation
-
-Macのセットアップ手順です。まずは`Command Line Tools`を導入。
-```shell
-xcode-select --install
+- vim基本+外観 + 挙動改善・挙動追加
+```vim
+se nocp ff=unix fenc=utf8 noswf nobk noudf hid ar cb+=unnamed nu rnu scl=yes stal=2 ls=2 sc ru cul cuc so=5 list lcs=tab:»-,trail:-,eol:↲,extends:»,precedes:«,nbsp:% notitle spr bo=all ai sta sw=4 ts=4 et ve=all ww=b,s,h,l,<,>,[,],~ bs=indent,eol,start sm mat=3 cpt=.,w,b,u,U,k,kspell,s,i,d,t cot=menuone,noinsert,preview wmnu wc=<Tab> wim=full wop=pum is hls ic scs shm-=S|sy on|filet plugin on|exe 'au QuickFixCmdPost *grep* cw'|exe 'au ColorScheme * hi Search cterm=bold ctermfg=16 ctermbg=153|hi StatusLine cterm=NONE ctermfg=252 ctermbg=236|hi StatusLineNC cterm=NONE ctermfg=244 ctermbg=234|hi User1 cterm=bold ctermfg=235 ctermbg=39|hi User2 cterm=bold ctermfg=235 ctermbg=114|hi User3 cterm=bold ctermfg=235 ctermbg=204|hi User4 cterm=bold ctermfg=235 ctermbg=180|hi User5 cterm=bold ctermfg=235 ctermbg=170|hi StatusGit cterm=bold ctermfg=114 ctermbg=236|hi TabLine cterm=NONE ctermfg=250 ctermbg=236|hi TabLineSel cterm=bold ctermfg=235 ctermbg=114|hi TabLineFill cterm=NONE ctermfg=236 ctermbg=234'|let LF={'dos':'CRLF','unix':'LF','mac':'CR'}|let MODE={'i':'1* INSERT','n':'2* NORMAL','R':'3* REPLACE','c':'4* COMMAND','t':'4* TERMINAL','v':'5* VISUAL','V':'5* VISUAL',"\<C-v>":'5* VISUAL'}|let &stl='%{%"%".get(g:MODE,mode(),"5* SP")%} %* %#StatusGit#%{system("git rev-parse --abbrev-ref HEAD 2>/dev/null")[:-2]}%{empty(system("git status --porcelain 2>/dev/null"))?"":"*"}%* %<%F%m%r%h%w%=%2* %p%% %l/%L %02v | %{&filetype} %{empty(&fenc)?&enc:&fenc} %{get(g:LF,&ff)} %*'|let TabColor={b->b.bufnr==bufnr('%')?(b.changed?'%#User1#':'%#TabLineSel#'):'%#TabLine#'}|let TabName={b->empty(b.name)?'[No Name]':fnamemodify(b.name,':t')}|let TabMark={b->b.changed?'*':''}|let TabItem={_,b->g:TabColor(b).'%'.b.bufnr.'T '.g:TabName(b).g:TabMark(b).' '}|let &tal="%!join(map(getbufinfo({'buflisted':1}),g:TabItem),'').'%#TabLineFill#'"|colo habamax|exe 'au BufRead * if line("''\"")>0&&line("''\"")<=line("$")|exe "norm g`\""|en'|nn j gj|nn k gk|for [k,e,d] in [['u','y',25],['d','e',25],['b','y',15],['f','e',15]]|exe printf('nn <silent><C-%s> :<C-u>cal timer_start(%d,{->feedkeys("\<lt>C-%s>","n")},{"repeat":%d})<CR>',k,d,e,600/d)|endfo|let Refresh={->[sign_unplace('mk',#{buffer:bufnr('%')}),map(filter(getmarklist(bufnr('%')),{_,m->m.mark=~#'^''[a-z]$'&&m.pos[1]>0}),{_,m->sign_place(0,'mk','mk_'.m.mark[1],bufnr('%'),#{lnum:m.pos[1]})})]}|for c in split('abcdefghijklmnopqrstuvwxyz','\zs')|cal sign_define('mk_'.c,#{text:c,texthl:'WarningMsg'})|exe printf('nn <silent>m%s m%s:<C-u>cal g:Refresh()<CR>',c,c)|endfo|exe 'au BufWinEnter,BufEnter,TextChanged,InsertLeave,CursorHold * cal g:Refresh()'|ino ( ()<left>|ino [ []<left>|ino { {}<left>|ino <expr>) getline('.')[col('.')-1]==")"?"\<right>":")"|ino <expr>] getline('.')[col('.')-1]=="]"?"\<right>":"]"|ino <expr>} getline('.')[col('.')-1]=="}"?"\<right>":"}"|ino {<CR> {}<left><CR><Esc>O|ino <expr>` getline('.')[col('.')-1]=="`"?"\<right>":"``\<left>"|ino <expr>' getline('.')[col('.')-1]=="'"?"\<right>":"''\<left>"|ino <expr>" getline('.')[col('.')-1]=='"'?"\<right>":'""'."\<left>"|ino <expr><BS> (len(getline('.'))>=col('.')&&match(["()","[]","{}","``","''",'""'],getline('.')[col('.')-2:col('.')-1])!=-1)?(col('.')>1?"\<right>\<BS>\<BS>":"\<BS>"):"\<BS>"|nn <Tab> 5j|nn <S-Tab> 5k|vn <Tab> 5j|vn <S-Tab> 5k|nn <C-n> :bp<CR>|nn <C-p> :bn<CR>|nn <Space>x :bd<CR>|nn <silent><C-j> :m+1<CR>|nn <silent><C-k> :m-2<CR>|vn <silent><C-j> :m '>+1<CR>gv|vn <silent><C-k> :m '<lt>-2<CR>gv|nn <Space>f :cal Pick()<CR>|exe join(['fu! Pick() abort','let cmd = ''git -c core.quotePath=false ls-files -co --exclude-standard 2>/dev/null''','let all = systemlist(cmd . '' || find . -name ".?*" -prune -o -type f -print | cut -c3-'')','let [q, i, path] = ['''', 0, '''']','bo 10new | setl bt=nofile bh=wipe noswf nonu nornu nolist nocuc cul scl=no','wh 1','let hit = (empty(q) ? all : matchfuzzy(all, q))[:99]','sil %d _ | cal setline(1, hit) | cal cursor(i + 1, 1) | redr | ec ''> '' . q','let c = getcharstr()','if c == "\<Esc>" | brea','elsei c == "\<CR>" | let path = get(hit, i, '''') | brea','elsei c == "\<C-n>" || c == "\<Tab>" || c == "\<Down>" | let i = max([0, min([i + 1, len(hit) - 1])])','elsei c == "\<C-p>" || c == "\<S-Tab>" || c == "\<Up>" | let i = max([i - 1, 0])','el | let [q, i] = [c == "\<BS>" || c == "\<C-h>" ? strcharpart(q, 0, strchars(q) - 1) : q . c, 0]','en','endw','clo','if !empty(path) | exe ''e'' fnameescape(path) | en','endf'],"\n")
 ```
 
-本repoの`install.sh`で以下を行います。
+## TODO
 
-- brew、基本コマンド、ツールをインストール
-- このrepoの設定ファイルをシンボリックリンク
-
-```shell
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/serna37/dotfiles/master/install.sh)"
-```
-
-> [!Note]
-> ChromeはPC初期化時点で手動で入れる想定。
-
-必要に応じてvimのためのコマンドを実行。
-
-- vim-plugでプラグインを入れる
-```sh
-vim_init
-```
-
-- codeium認証のために以下URLへのアクセス、vimコマンド`Codeium Auth`で認証
-```sh
-https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-token&state=a&scope=openid%20profile%20email&redirect_parameters_type=query
-```
-
-## 関連
-
-- Macの環境設定は[serna37/mac](https://github.com/serna37/mac)にまとめた
-- 最低限のvim設定について、分かりやすくまとめたものが[こちら](https://github.com/serna37/dotfiles-mini/blob/main/wright-pack.vim)。[unkernel.dev](https://unkernel.dev)用に作った
-  - なお最近はなるべく初期のまま使うマインドのため、最小限構成を[dotfiles-mini](https://github.com/serna37/dotfiles-mini)に作った。bashの設定は記憶してるほど。
-- Codespacesインストールについて[こちら](https://github.com/serna37/template)のリポジトリが参考になります
-  - vimやzshのセットアップを`devcontainer.json`で行っています
-- TUIコマンドは主に[Terminal Trove](https://terminaltrove.com/)から選んでいます
-
-## 一時コピペ用
-
-- shell
-```shell
-alias l='ls -AFlihrt --color=auto'
-alias tree="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
-alias rm='rm -i'
-alias re='exec $SHELL -l'
-alias q='exit'
-```
-
-## dotfiles構成
-
-<!-- file tree -->
-<a href="https://tree.nathanfriend.io/">
-  <img src="https://img.shields.io/badge/file-tree-lightgray.svg?logo=files&style=flat">
-</a>
-
-```txt
-.
-├── bk/
-│   └── **        : すぐ参照したい、過去のファイル
-│
-├── .p10k.zsh     : zsh 外観設定
-├── .vimrc        : vim設定
-├── .zshrc        : zsh設定
-├── config.toml   : mise設定(ツールバージョン・環境変数・カスタムコマンド)
-├── cpp.snippets  : C++向けスニペット
-├── ghostty_config: Ghosttyターミナル設定
-└── install.sh    : インストーラ
-```
-
----
-
-> [!Note]
-> - コードの署名: [参考](https://blog.symdon.info/posts/1610113408/)
-
+以下は過去に作ったもの、dotfilesを整理したことで不要になった
+- https://github.com/serna37/dotfiles-mini
+- https://github.com/serna37/mac
