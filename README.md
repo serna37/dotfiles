@@ -1,3 +1,26 @@
+GitHub CLIでcodespace接続手順
+
+- `gh`コマンド認証と権限追加
+```sh
+gh auth login
+gh auth refresh -h github.com -s codespace
+```
+
+- 一覧確認・作成
+```sh
+gh codespace list
+gh codespace create -r OWNER/REPO -b main
+```
+
+- ssh接続
+```sh
+gh codespace ssh
+# 特定指定する場合
+gh codespace ssh -c <codespace名>
+```
+
+---
+
 # dotfiles
 
 > [!WARNING]
