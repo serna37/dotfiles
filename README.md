@@ -19,6 +19,11 @@ gh codespace ssh
 gh codespace ssh -c <codespace名>
 ```
 
+- ポートフォワード
+```sh
+gh codespace ports forward 8000:8000 -c <codespace名>
+```
+
 ---
 
 # dotfiles
