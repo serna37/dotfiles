@@ -13,6 +13,7 @@ install_file() {
 
 install_file "vim/full/coc-settings.json"  "$HOME/.vim/coc-settings.json"
 install_file "vim/full/common-settings.vim"   "$HOME/.vim/after/plugin/common-settings.vim"
+install_file "vim/full/.vimrc"  "$HOME/.vimrc"
 
 curl -fSsLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 echo 'vim -c "PlugInstall"  または  vim中でPlugInstallコマンドを実行してください'
