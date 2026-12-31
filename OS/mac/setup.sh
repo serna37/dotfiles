@@ -36,7 +36,7 @@ CASK_REPOS=(
 
 MAS_IDS=(
   #1429033973 # RunCat EOS
-  6757801838 # RunCat Neo
+  #6757801838 # RunCat Neo
 )
 
 for pkg in "${REPOS[@]}"; do
