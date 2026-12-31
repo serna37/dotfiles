@@ -114,7 +114,7 @@
     const btn = document.createElement('button');
     btn.id = BUTTON_ID;
     btn.type = 'button';
-    btn.textContent = 'Copy init.sh';
+    btn.textContent = 'Copy dotfiles';
     btn.title = `${COMMAND_TO_COPY}\n（ドラッグで移動可能）`;
 
     Object.assign(btn.style, {
