@@ -143,138 +143,125 @@ colorscheme torte|sil! colorscheme habamax
 " ==================================
 " プラグイン
 " ==================================
-" 有効化
-nnoremap <silent><Space><Space><Space> :<C-u>cal <SID>plugin_excute()<CR>
 
-fu! s:plugin_excute()
-    " vim-plug導入コマンド
-    "curl -fSsLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim && vim -c "PlugInstall
-    cal plug#begin()
-    Plug 'rhysd/clever-f.vim'
-    Plug 'unblevable/quick-scope'
-    Plug 'haya14busa/vim-asterisk'
-    Plug 'junegunn/goyo.vim'
-    Plug 'vim-airline/vim-airline'
-    Plug 'joshdick/onedark.vim'
-    Plug 'sheerun/vim-polyglot'
-    Plug 'bronson/vim-trailing-whitespace'
-    Plug 'airblade/vim-gitgutter'
-    Plug 'junegunn/fzf'
-    Plug 'neoclide/coc.nvim', {'branch': 'release'}
-    Plug 'puremourning/vimspector'
-    Plug 'Exafunction/codeium.vim'
-    cal plug#end()
+cal plug#begin()
+Plug 'rhysd/clever-f.vim'
+Plug 'unblevable/quick-scope'
+Plug 'haya14busa/vim-asterisk'
+Plug 'junegunn/goyo.vim'
+Plug 'vim-airline/vim-airline'
+Plug 'joshdick/onedark.vim'
+Plug 'sheerun/vim-polyglot'
+Plug 'bronson/vim-trailing-whitespace'
+Plug 'airblade/vim-gitgutter'
+Plug 'junegunn/fzf'
+Plug 'neoclide/coc.nvim', {'branch': 'release'}
+Plug 'puremourning/vimspector'
+Plug 'Exafunction/codeium.vim'
+cal plug#end()
 
-    " プラグインの設定
-    nnoremap # <Plug>(asterisk-z*)
-    nnoremap <silent><Space>z :<C-u>Goyo<CR>
-    au User GoyoEnter nested cal <SID>goyo_enter()
-    fu! s:goyo_enter()
-        set number
-        setlocal statusline=%*\ %<%F%m%r%h%w%=%2*\ %p%%\ %l/%L\ %02v\ %*<CR>
-    endf
-    let g:airline#extensions#tabline#enabled = 1
-    let g:airline_powerline_fonts = 1
-    if !glob('~/.vim/plugged/onedark.vim')->empty()
-        aug onedark_comment
-            au!
-            " コメント色
-            au ColorScheme * hi Comment term=bold ctermfg=245 guifg=#5C6370
-            " 背景なし
-            au ColorScheme * hi Normal ctermbg=none
-            " 行番号
-            au ColorScheme * hi LineNr ctermfg=245
-            au ColorScheme * hi CursorLineNr ctermfg=245
-            " カーソル
-            au ColorScheme * hi Visual ctermbg=230
-            " 補完のマッチ行
-            au ColorScheme * hi PmenuSel ctermfg=236 ctermbg=60
-        aug END
-        colorscheme onedark
-    endif
-    let g:coc_global_extensions = [
-    \ 'coc-explorer',
-    \ 'coc-fzf-preview',
-    \ 'coc-snippets',
-    "\ 'coc-vimlsp',
-    "\ 'coc-sh',
-    "\ 'coc-json',
-    "\ 'coc-sql',
-    "\ 'coc-html',
-    "\ 'coc-css',
-    "\ 'coc-tsserver',
-    \ 'coc-clangd',
-    "\ 'coc-pyright',
-    "\ 'coc-rust-analyzer',
-    "\ 'coc-go',
-    "\ 'coc-java',
-    \ ]
-    aug coc_explorer_auto_open
-        au!
-        au VimEnter * CocCommand explorer --no-focus --width 30
-    aug END
-    nnoremap <silent><Space>e :CocCommand explorer --width 30<CR>
-    nnoremap <silent><Space>f :cal execute('CocCommand fzf-preview.'.(system('git rev-parse --is-inside-work-tree') =~ 'fatal'?'DirectoryFiles':'ProjectFiles'))<CR>
-    nnoremap <silent><Space>d <Plug>(coc-definition)
-    nnoremap <silent><Space>r <Plug>(coc-references)
-    nnoremap <silent><Space>R <Plug>(coc-rename)
-    nnoremap <silent><Space>F <Plug>(coc-format)
-    nnoremap <silent><Space>, <Plug>(coc-diagnostic-next)
-    nnoremap <silent><Space>. <Plug>(coc-diagnostic-prev)
-    nnoremap <silent><Space>? :cal CocAction('doHover')<CR>
-    nnoremap <silent><Space>l :<C-u>w<CR>:e!<CR>:echo 'Reload Buffer'<CR><Esc>
-    " .cppは保存時にフォーマットしてから保存
-    aug fmt_cpp
-        au!
-        au BufWrite *.cpp :try | cal CocAction('format') | catch | endtry
-    aug END
-
-
-
-
-    inoremap <silent><expr><C-j> coc#pum#visible() ? coc#pum#next(1) : '<C-j>'
-    inoremap <silent><expr><C-k> coc#pum#visible() ? coc#pum#prev(1) : '<C-k>'
-    inoremap <silent><expr><CR> coc#pum#visible() ? coc#pum#confirm() : pumvisible() ? '<C-y>' : '<CR>'
-    let g:coc_snippet_next = '<Tab>'
-    let g:coc_snippet_prev = '<S-Tab>'
-
-    "let g:vimspector_base_dir=$HOME.'/.vim/plugged/vimspector'
-    "let g:vimspector_install_gadgets = ["vscode-js-debug"]
-    "let g:vimspector_enable_mappings = 'VISUAL_STUDIO'
-    "let g:vimspector_log_file = '$HOME/vimspector.log'
-    "let g:vimspector_log_level = 'TRACE'
-    "let g:vimspector_sign_priority = {
-    "            \'vimspectorBP':          99,
-    "            \'vimspectorBPCond':      99,
-    "            \'vimspectorBPLog':       99,
-    "            \'vimspectorBPDisabled':  99,
-    "            \'vimspectorNonActivePC': 99,
-    "            \'vimspectorPC':          999,
-    "            \'vimspectorPCBP':        999,
-    "            \ }
-    "nnoremap <F9> <Plug>VimspectorToggleBreakpoint
-    "nnoremap <S-F9> :<C-u>cal vimspector#ClearBreakpoints()<CR>
-    "nnoremap <F5> <Plug>VimspectorContinue
-    "nnoremap <S-F5> :VimspectorReset<CR>
-    "nnoremap <F4> <Plug>VimspectorRestart
-    "nnoremap <F10> <Plug>VimspectorStepOver
-    "nnoremap <F11> <Plug>VimspectorStepInto
-    "nnoremap <S-F11> <Plug>VimspectorStepOut
-    "nnoremap <F3> :<C-u>cal execute('VimspectorWatch '.expand('<cword>'))<CR>
-    "nnoremap <Space>_ <Plug>VimspectorBalloonEval
-
-
-    " codium認証のために以下URLへのアクセス
-    "https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-token&state=a&scope=openid%20profile%20email&redirect_parameters_type=query
-    let g:codeium_disable_bindings = 1
-    inoremap <silent><C-n> <Cmd>call codeium#CycleCompletions(1)<CR>
-    inoremap <silent><C-p> <Cmd>call codeium#CycleCompletions(-1)<CR>
-    inoremap <script><silent><nowait><expr><C-i> codeium#Accept()
-
+" プラグインの設定
+nnoremap # <Plug>(asterisk-z*)
+nnoremap <silent><Space>z :<C-u>Goyo<CR>
+au User GoyoEnter nested cal <SID>goyo_enter()
+fu! s:goyo_enter()
+    set number
+    setlocal statusline=%*\ %<%F%m%r%h%w%=%2*\ %p%%\ %l/%L\ %02v\ %*<CR>
 endf
-
-" 環境変数を見て、初回から実行
-if expand("$VIM_PLUGIN_ENABLE")
-    cal s:plugin_excute()
+let g:airline#extensions#tabline#enabled = 1
+let g:airline_powerline_fonts = 1
+if !glob('~/.vim/plugged/onedark.vim')->empty()
+    aug onedark_comment
+        au!
+        " コメント色
+        au ColorScheme * hi Comment term=bold ctermfg=245 guifg=#5C6370
+        " 背景なし
+        au ColorScheme * hi Normal ctermbg=none
+        " 行番号
+        au ColorScheme * hi LineNr ctermfg=245
+        au ColorScheme * hi CursorLineNr ctermfg=245
+        " カーソル
+        au ColorScheme * hi Visual ctermbg=230
+        " 補完のマッチ行
+        au ColorScheme * hi PmenuSel ctermfg=236 ctermbg=60
+    aug END
+    colorscheme onedark
 endif
+let g:coc_global_extensions = [
+\ 'coc-explorer',
+\ 'coc-fzf-preview',
+\ 'coc-snippets',
+"\ 'coc-vimlsp',
+"\ 'coc-sh',
+"\ 'coc-json',
+"\ 'coc-sql',
+"\ 'coc-html',
+"\ 'coc-css',
+"\ 'coc-tsserver',
+\ 'coc-clangd',
+"\ 'coc-pyright',
+"\ 'coc-rust-analyzer',
+"\ 'coc-go',
+"\ 'coc-java',
+\ ]
+aug coc_explorer_auto_open
+    au!
+    au VimEnter * CocCommand explorer --no-focus --width 30
+aug END
+nnoremap <silent><Space>e :CocCommand explorer --width 30<CR>
+nnoremap <silent><Space>f :cal execute('CocCommand fzf-preview.'.(system('git rev-parse --is-inside-work-tree') =~ 'fatal'?'DirectoryFiles':'ProjectFiles'))<CR>
+nnoremap <silent><Space>d <Plug>(coc-definition)
+nnoremap <silent><Space>r <Plug>(coc-references)
+nnoremap <silent><Space>R <Plug>(coc-rename)
+nnoremap <silent><Space>F <Plug>(coc-format)
+nnoremap <silent><Space>, <Plug>(coc-diagnostic-next)
+nnoremap <silent><Space>. <Plug>(coc-diagnostic-prev)
+nnoremap <silent><Space>? :cal CocAction('doHover')<CR>
+nnoremap <silent><Space>l :<C-u>w<CR>:e!<CR>:echo 'Reload Buffer'<CR><Esc>
+" .cppは保存時にフォーマットしてから保存
+aug fmt_cpp
+    au!
+    au BufWrite *.cpp :try | cal CocAction('format') | catch | endtry
+aug END
 
+
+
+
+inoremap <silent><expr><C-j> coc#pum#visible() ? coc#pum#next(1) : '<C-j>'
+inoremap <silent><expr><C-k> coc#pum#visible() ? coc#pum#prev(1) : '<C-k>'
+inoremap <silent><expr><CR> coc#pum#visible() ? coc#pum#confirm() : pumvisible() ? '<C-y>' : '<CR>'
+let g:coc_snippet_next = '<Tab>'
+let g:coc_snippet_prev = '<S-Tab>'
+
+"let g:vimspector_base_dir=$HOME.'/.vim/plugged/vimspector'
+"let g:vimspector_install_gadgets = ["vscode-js-debug"]
+"let g:vimspector_enable_mappings = 'VISUAL_STUDIO'
+"let g:vimspector_log_file = '$HOME/vimspector.log'
+"let g:vimspector_log_level = 'TRACE'
+"let g:vimspector_sign_priority = {
+"            \'vimspectorBP':          99,
+"            \'vimspectorBPCond':      99,
+"            \'vimspectorBPLog':       99,
+"            \'vimspectorBPDisabled':  99,
+"            \'vimspectorNonActivePC': 99,
+"            \'vimspectorPC':          999,
+"            \'vimspectorPCBP':        999,
+"            \ }
+"nnoremap <F9> <Plug>VimspectorToggleBreakpoint
+"nnoremap <S-F9> :<C-u>cal vimspector#ClearBreakpoints()<CR>
+"nnoremap <F5> <Plug>VimspectorContinue
+"nnoremap <S-F5> :VimspectorReset<CR>
+"nnoremap <F4> <Plug>VimspectorRestart
+"nnoremap <F10> <Plug>VimspectorStepOver
+"nnoremap <F11> <Plug>VimspectorStepInto
+"nnoremap <S-F11> <Plug>VimspectorStepOut
+"nnoremap <F3> :<C-u>cal execute('VimspectorWatch '.expand('<cword>'))<CR>
+"nnoremap <Space>_ <Plug>VimspectorBalloonEval
+
+
+" codium認証のために以下URLへのアクセス
+"https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-token&state=a&scope=openid%20profile%20email&redirect_parameters_type=query
+let g:codeium_disable_bindings = 1
+inoremap <silent><C-n> <Cmd>call codeium#CycleCompletions(1)<CR>
+inoremap <silent><C-p> <Cmd>call codeium#CycleCompletions(-1)<CR>
+inoremap <script><silent><nowait><expr><C-i> codeium#Accept()
