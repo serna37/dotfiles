@@ -17,3 +17,4 @@ install_file "vim/full/.vimrc"  "$HOME/.vimrc"
 
 curl -fSsLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 echo 'vim -c "PlugInstall"  または  vim中でPlugInstallコマンドを実行してください'
+# TODO nvmなどエコシステムの設定が必要、vimrcが中途半端
