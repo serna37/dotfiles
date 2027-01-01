@@ -11,7 +11,6 @@ install_file() {
   mv "$tmp" "$2"
 }
 
-install_file "shell/zsh/.gitconfig"  "$HOME/.gitconfig"
 install_file "shell/zsh/.p10k.zsh"   "$HOME/.p10k.zsh"
 install_file "shell/zsh/.zshrc"      "$HOME/.zshrc"
 install_file "shell/zsh/config.toml" "$HOME/.config/mise/config.toml"
