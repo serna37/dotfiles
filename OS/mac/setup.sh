@@ -15,7 +15,7 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # パッケージ
-brew install vim git gh
+brew install vim tmux git gh
 brew install --cask google-drive vorssaint
 
 MAS_IDS=(
