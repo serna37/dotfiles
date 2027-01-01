@@ -48,7 +48,6 @@ function li() {
 alias z='li zoxide eza fzf bat; eval "$(zoxide init zsh)"; zi'
 alias e='li yazi; yazi'
 alias l='li eza; eza -abghHliS --git'
-alias g='li lazygit; lazygit'
 alias dev='li mise; eval "$(mise activate zsh)"; mise run'
 
 # ベースコマンド
@@ -56,9 +55,11 @@ alias rm='rm -i'
 # alias l='ls -AFGlht --color=auto'
 alias ..='cd ..'
 alias ...='cd ../..'
+alias g='lazygit'
 alias tree="pwd;find . -not -path '*/.*' | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
 alias tree-all="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
 
 # 主要コマンドの表記
 clear
-echo -e "\e[34mCommands:\e[32m z e l g dev\e[m"
+fastfetch
+echo -e "\e[34mEnhanceCommands:\e[32m z e dev\e[m"
