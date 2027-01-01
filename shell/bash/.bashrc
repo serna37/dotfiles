@@ -48,7 +48,7 @@ alias rm='rm -i'
 alias l='ls -AFGlht --color=auto'
 alias ..='cd ..'
 alias ...='cd ../..'
-alias g='lazygit'
+alias g='tig'
 alias tree="pwd;find . -not -path '*/.*' | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
 alias tree-all="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
 
