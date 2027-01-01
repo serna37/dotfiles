@@ -47,7 +47,7 @@ function li() {
 }
 alias z='li zoxide eza fzf bat; eval "$(zoxide init zsh)"; zi'
 alias e='li yazi; yazi'
-alias l='li eza; eza -abghHliS --icons --git'
+alias l='li eza; eza -abghHliS --git'
 alias g='li lazygit; lazygit'
 alias dev='li mise; eval "$(mise activate zsh)"; mise run'
 
