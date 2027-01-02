@@ -49,4 +49,4 @@ fi
 [ -f "$HOME/.aliases" ] && . "$HOME/.aliases"
 
 # 起動時サマリー
-command -v neofetch >/dev/null 2>&1 && neofetch
+screenfetch

@@ -35,6 +35,12 @@
 
 [Web版VSCode](https://vscode.dev)でなく、GitHub CLIでアクセスする場合に2重でtmuxセッションを貼るなら、`C-b`を2回押してから操作する必要がある
 
+認証とセットアップ
+```sh
+gh auth login
+gh auth refresh -h github.com -s codespace
+```
+
 ## Macbook
 
 - `Chrome`はPC初期化時点で手動で入れる必要がある
@@ -48,7 +54,8 @@
 - ブートディスク: 標準永続ディスク（10GB〜30GB）
 - ネットワークサービスティア: スタンダード
 
-GCE向けの[startup_script](./gce_startup_script.sh)で、swapファイル作成とdotfiles導入を記述してる
+GCE向けの[startup_script](./machine_conf/GCE/gce_startup_script.sh)で、swapファイル作成とdotfiles導入を記述してる  
+コンソール画面にssh接続コマンドコピペボタンを配置するスクリプトが[こちら](./machine_conf/GCE/gce_ssh接続コマンドコピーボタン.js)
 
 認証とセットアップ
 ```sh
@@ -56,16 +63,10 @@ gcloud auth login
 gcloud config set project XXX
 ```
 
-VM一覧と接続（起動してから接続する必要）
-```sh
-gcloud compute instances list
-gcloud compute ssh USER@XXXXX --project=XXX --zone=XXX
-```
-
 ## unkernel.dev
 
 - ブラウザ版[unkernel.dev](https://unkernel.dev)でDebian向けの動作を確認できる
-- [このjs](./unkernel_initコマンドコピーボタン.js)を[tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja)に登録することで、[unkernel.dev](https://unkernel.dev)画面上でコピペできる
+- [このjs](./machine_conf/unkernel/unkernel_initコマンドコピーボタン.js)を[tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja)に登録することで、[unkernel.dev](https://unkernel.dev)画面上でコピペできる
 
 ## vim設定のコピペ版
 

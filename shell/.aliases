@@ -20,12 +20,6 @@ tq() {
 # gitのショトカ
 alias g='tig'
 
-# ghのショトカ
-gh-cs-init() {
-  gh auth login
-  gh auth refresh -h github.com -s codespace
-}
-
 # 安全策
 alias cp='cp -i'
 alias mv='mv -i'
@@ -37,4 +31,4 @@ alias tree-all="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^
 
 # 登録済みコマンドを表示
 echo -e "\e[34m <Base Cmds> \e[m"
-echo -e "\e[33m l .. ... t td tq g gh-cs-init tree tree-all \e[m"
+echo -e "\e[33m l .. ... t td tq g tree tree-all \e[m"
