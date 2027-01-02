@@ -59,7 +59,7 @@ gcloud config set project XXX
 VM一覧と接続（起動してから接続する必要）
 ```sh
 gcloud compute instances list
-gcloud compute ssh XXXXX --project=XXX --zone=XXX
+gcloud compute ssh USER@XXXXX --project=XXX --zone=XXX
 ```
 
 ## unkernel.dev
