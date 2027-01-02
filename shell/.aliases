@@ -4,15 +4,17 @@ alias ..='cd ..'
 alias ...='cd ../..'
 
 # tmuxのショトカ
-ts() {
-  tmux ls
+t() {
+  tmux ls 2>/dev/null || true
   printf "name: "
-  read -r s && [ -n "$s" ] && tmux new -s "$s"
+  read -r s && [ -n "$s" ] && tmux new-session -A -s "$s"
 }
-ta() {
+alias td='tmux detach'
+tq() {
   tmux ls
-  printf "name: "
-  read -r s && [ -n "$s" ] && tmux a -t "$s"
+  tmux kill-server
+  echo -e "\e[34m kill all session \e[m"
+  tmux ls
 }
 
 # gitのショトカ
@@ -35,4 +37,4 @@ alias tree-all="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^
 
 # 登録済みコマンドを表示
 echo -e "\e[34m <Base Cmds> \e[m"
-echo -e "\e[33m l .. ... ts ta g gh-cs-init tree tree-all \e[m"
+echo -e "\e[33m l .. ... t td tq g gh-cs-init tree tree-all \e[m"
