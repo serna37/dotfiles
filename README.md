@@ -15,7 +15,7 @@
 
 習熟を前提とするツールは `vim` `tmux` `git`
 
-## install
+## ⬇️install
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/serna37/dotfiles/main/install.sh)"
@@ -29,7 +29,7 @@
 
 `full`で利用する`codeium`認証はvimコマンド`Codeium Auth`で認証し、[ここ](https://www.codeium.com/profile?response_type=token&redirect_uri=vim-show-auth-token&state=a&scope=openid%20profile%20email&redirect_parameters_type=query)へアクセスしトークンを取得。
 
-## Codespace
+## 📦Codespace
 
 [ここ](https://github.com/settings/codespaces)から`Automatically install dotfiles`で設定することで、リポジトリルートの[install.sh](./install.sh)が自動で適用される
 
@@ -41,12 +41,12 @@ gh auth login
 gh auth refresh -h github.com -s codespace
 ```
 
-## Macbook（Apple Silicon）
+## 💻Macbook（Apple Silicon）
 
 - `Chrome`はPC初期化時点で手動で入れる必要がある
 - `xcode`と`brew`は[setup.sh](./os/mac/setup.sh)から導入・手順サポート
 
-## GCE
+## 🧱GCE
 
 自動CPUバーストありのVMを、[GCE](https://console.cloud.google.com/compute/instances)のAlwaysFreeにより毎月全額割引で利用可能。スペックは以下固定
 - リージョン: `us-central1` (アイオワ)
@@ -63,12 +63,12 @@ gcloud auth login
 gcloud config set project XXX
 ```
 
-## unkernel.dev
+## ▶️unkernel.dev
 
 - ブラウザ版[unkernel.dev](https://unkernel.dev)でDebian向けの動作を確認できる
 - [このjs](./_machine_conf/unkernel/unkernel_initコマンドコピーボタン.js)を[tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja)に登録することで、[unkernel.dev](https://unkernel.dev)画面上でコピペできる
 
-## vim設定のコピペ版
+## ☑️vim設定のコピペ版
 
 - vim基本
 ```vim
