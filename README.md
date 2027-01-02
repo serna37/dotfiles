@@ -50,6 +50,17 @@
 
 GCE向けの[startup_script](./gce_startup_script.sh)で、swapファイル作成とdotfiles導入を記述してる
 
+認証とセットアップ
+```sh
+gcloud auth login
+gcloud config set project XXX
+```
+
+VM一覧と接続（起動してから接続する必要）
+```sh
+gcloud compute instances list
+gcloud compute ssh XXXXX --project=XXX --zone=XXX
+```
 
 ## unkernel.dev
 

@@ -16,7 +16,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # パッケージ
 brew install vim tmux git gh fastfetch
-brew install --cask google-drive vorssaint
+brew install --cask google-drive vorssaint gcloud-cli
 
 MAS_IDS=(
   #1429033973 # RunCat EOS
