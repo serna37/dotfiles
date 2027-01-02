@@ -41,10 +41,10 @@ gh auth login
 gh auth refresh -h github.com -s codespace
 ```
 
-## Macbook
+## Macbook（Apple Silicon）
 
 - `Chrome`はPC初期化時点で手動で入れる必要がある
-- `xcode`と`brew`は[setup.sh](./OS/mac/setup.sh)から導入・手順サポート
+- `xcode`と`brew`は[setup.sh](./os/mac/setup.sh)から導入・手順サポート
 
 ## GCE
 
