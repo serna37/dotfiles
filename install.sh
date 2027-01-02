@@ -8,15 +8,15 @@ run_remote() {
 }
 
 if [ -n "${CODESPACES:-}" ]; then
-  run_remote "OS/debian/setup.sh"
+  run_remote "os/debian/setup.sh"
   run_remote "shell/bash/setup.sh"
   run_remote "vim/full/setup.sh"
 elif [ "$(uname -s)" = "Darwin" ]; then
-  run_remote "OS/mac/setup.sh"
+  run_remote "os/mac/setup.sh"
   run_remote "shell/zsh/setup.sh"
   run_remote "vim/light/setup.sh"
 elif [ "$(uname -s)" = "Linux" ]; then
-  run_remote "OS/debian/setup.sh"
+  run_remote "os/debian/setup.sh"
   run_remote "shell/bash/setup.sh"
   run_remote "vim/light/setup.sh"
 else
