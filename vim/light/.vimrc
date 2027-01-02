@@ -158,3 +158,4 @@ fu! Pick() abort
   clo
   if !empty(path) | exe 'e' fnameescape(path) | en
 endf
+

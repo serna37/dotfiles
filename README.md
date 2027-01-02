@@ -12,6 +12,9 @@
   - full
   - light
 
+
+習熟を前提とするツールは `vim` `tmux` `git`
+
 ## install
 
 ```sh
@@ -30,15 +33,7 @@
 
 [ここ](https://github.com/settings/codespaces)から`Automatically install dotfiles`で設定することで、リポジトリルートの[install.sh](./install.sh)が自動で適用される
 
-[Web版VSCode](https://vscode.dev)でなく、GitHub CLIでアクセスする場合は以下
-```sh
-gh auth login
-gh auth refresh -h github.com -s codespace
-gh codespace list
-# gh codespace create -r OWNER/REPO -b main
-gh cs ssh
-# gh codespace ports forward 8000:8000 -c <codespace名>
-```
+[Web版VSCode](https://vscode.dev)でなく、GitHub CLIでアクセスする場合に2重でtmuxセッションを貼るなら、`C-b`を2回押してから操作する必要がある
 
 ## Macbook
 
