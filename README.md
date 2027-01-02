@@ -54,8 +54,8 @@ gh auth refresh -h github.com -s codespace
 - ブートディスク: 標準永続ディスク（10GB〜30GB）
 - ネットワークサービスティア: スタンダード
 
-GCE向けの[startup_script](./machine_conf/GCE/gce_startup_script.sh)で、swapファイル作成とdotfiles導入を記述してる  
-コンソール画面にssh接続コマンドコピペボタンを配置するスクリプトが[こちら](./machine_conf/GCE/gce_ssh接続コマンドコピーボタン.js)
+GCE向けの[startup_script](./_machine_conf/GCE/gce_startup_script.sh)で、swapファイル作成とdotfiles導入を記述してる  
+コンソール画面にssh接続コマンドコピペボタンを配置するスクリプトが[こちら](./_machine_conf/GCE/gce_ssh接続コマンドコピーボタン.js)
 
 認証とセットアップ
 ```sh
@@ -66,7 +66,7 @@ gcloud config set project XXX
 ## unkernel.dev
 
 - ブラウザ版[unkernel.dev](https://unkernel.dev)でDebian向けの動作を確認できる
-- [このjs](./machine_conf/unkernel/unkernel_initコマンドコピーボタン.js)を[tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja)に登録することで、[unkernel.dev](https://unkernel.dev)画面上でコピペできる
+- [このjs](./_machine_conf/unkernel/unkernel_initコマンドコピーボタン.js)を[tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?hl=ja)に登録することで、[unkernel.dev](https://unkernel.dev)画面上でコピペできる
 
 ## vim設定のコピペ版
 
