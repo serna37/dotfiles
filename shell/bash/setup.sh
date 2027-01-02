@@ -11,4 +11,5 @@ install_file() {
   mv "$tmp" "$2"
 }
 
+install_file "shell/.aliases"  "$HOME/.aliases"
 install_file "shell/bash/.bashrc"  "$HOME/.bashrc"

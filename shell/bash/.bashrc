@@ -1,3 +1,5 @@
+clear
+
 # 非対話シェル（scp, cron, スクリプト等）では何もしない
 case $- in
   *i*) ;;
@@ -44,13 +46,7 @@ elif [ -r /etc/bash_completion ]; then
 fi
 
 # エイリアス
-alias rm='rm -i'
-alias l='ls -AFGlht --color=auto'
-alias ..='cd ..'
-alias ...='cd ../..'
-alias g='tig'
-alias tree="pwd;find . -not -path '*/.*' | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
-alias tree-all="pwd;find . | sort | sed '1d;s/^\.//;s/\/\([^/]*\)$/|--\1/;s/\/[^/|]*/|  /g'"
+[ -f "$HOME/.aliases" ] && . "$HOME/.aliases"
 
-clear
-neofetch
+# 起動時サマリー
+command -v neofetch >/dev/null 2>&1 && neofetch
